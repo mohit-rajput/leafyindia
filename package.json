@@ -3,11 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Leafy India saffron, pulses, and hing storefront. Run npm start for server-rendered collections and 34 product pages at /products/{collection}/{id}, with canonical URLs for https://www.leafy-india.com, /sitemap.xml and /robots.txt. Deploy using this Node server so SEO routes and metadata are served; copying HTML files alone is not sufficient. Visitors can switch every page between English (default) and Hindi with the EN | हिंदी switch in the header; the choice is remembered. All enquiries reach Leafy India on +91 81049 79038. No dependencies or build step required.",
+  "description": "Leafy India saffron, pulses, and hing storefront. Run npm start for server-rendered collections and 34 product pages at /products/{collection}/{id}, with canonical URLs for https://www.leafy-india.com, /sitemap.xml and /robots.txt. Deploy using this Node server for SEO routes and metadata, or run npm run build and upload the whole folder (including products/) to a static host such as GitHub Pages. Visitors can switch every page between English (default) and Hindi with the EN | हिंदी switch in the header; the choice is remembered. All enquiries reach Leafy India on +91 81049 79038. No dependencies or build step required.",
   "scripts": {
     "start": "node server.js",
+    "build": "node build-static.js",
     "dev": "node server.js",
-    "check": "node --check app.js && node --check catalog.js && node --check navigation.js && node --check pulses.js && node --check pulses-catalog.js && node --check collection.js && node --check hing.js && node --check hing-catalog.js && node --check seo.js && node --check server.js && node --check i18n.js && node --check i18n-hi.js",
+    "check": "node --check app.js && node --check catalog.js && node --check navigation.js && node --check pulses.js && node --check pulses-catalog.js && node --check collection.js && node --check hing.js && node --check hing-catalog.js && node --check seo.js && node --check server.js && node --check i18n.js && node --check i18n-hi.js && node --check build-static.js",
     "test": "node tests.js"
   },
   "engines": {

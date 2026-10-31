@@ -80,7 +80,7 @@
 .ps-values{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
 .ps-values li{font-size:14px;color:var(--cream);border:1px solid rgba(215,199,149,.45);border-radius:999px;padding:9px 16px}
 .pulse-legacy .text-link{color:#ede7d7;border-color:#78917a;margin:0}
-@media(max-width:1100px){
+@media(max-width:1180px){
   .ps-ride{display:none}
   .ps-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px;margin-top:50px}
   .ps-step{padding-top:0}
@@ -104,3 +104,4 @@
 }
 @media(prefers-reduced-motion:reduce){.ps-wheel{transform:none}}
 @media(max-width:520px){.pulse-header-enquiry{display:none}}
+@media(min-width:1181px) and (max-width:1340px){.ps-figure{min-height:76px}}

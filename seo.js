@@ -55,12 +55,21 @@ function imageAlt(product) {
   return product.photo ? product.photo.alt : `${product.collection.name === 'Hing' ? 'Illustrative reference photograph of' : 'Leafy India collection:'} ${product.name}`;
 }
 
+// Static hosts such as GitHub Pages serve the site from a sub-folder, so pages link with relative paths.
+export function relativeHref(path, base = '') {
+  const [route, hash = ''] = path.replace(/^\//, '').split('#');
+  const fragment = hash ? `#${hash}` : '';
+  const file = route === 'pulses' || route === 'hing' ? `${route}.html` : route;
+  return file ? base + file + fragment : (base || './') + fragment;
+}
+const relativeLinks = (html, base = '') => html.replace(/(href|src)="\/(?!\/)([^"]*)"/g, (_, attribute, path) => `${attribute}="${relativeHref(path, base)}"`);
+
 export function renderCollectionCards(collection) {
-  return seoProducts.filter(product => product.collection === collection).map(product => `
+  return relativeLinks(seoProducts.filter(product => product.collection === collection).map(product => `
     <article class="${collection.id === 'saffron' ? 'product-card' : 'pulse-card'}">
       <a class="pulse-card-image" href="${product.path}"><img src="${product.imagePath}" alt="${escapeHtml(imageAlt(product))}" width="540" height="420" loading="lazy">${product.bestseller ? '<span class="bestseller-tag"><span aria-hidden="true">★</span> Top seller</span>' : ''}</a>
       <div class="pulse-card-copy"><h3><a href="${product.path}">${escapeHtml(product.name)}</a></h3><p>${escapeHtml(product.description)}</p><a class="text-link" href="${product.path}">View product details &#8599;</a></div>
-    </article>`).join('');
+    </article>`).join(''));
 }
 
 export function renderCollectionSeo(html, collection) {
@@ -99,7 +108,7 @@ export function renderProductPage(product) {
     ]
   };
   const related = seoProducts.filter(item => item.collection === collection && item.id !== product.id).slice(0, 3);
-  return `<!doctype html>
+  return relativeLinks(`<!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 ${metadata({ title: product.title, description: product.metaDescription, path: product.path, image: product.imagePath, graph: [schema, breadcrumbs, { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: product.title, mainEntity: { '@id': schema['@id'] }, publisher: { '@id': organization['@id'] } }] })}
 <script>try{if(localStorage.getItem('leafy-language')==='hi'){document.documentElement.lang='hi';document.documentElement.classList.add('i18n-pending');setTimeout(function(){document.documentElement.classList.remove('i18n-pending')},3000)}}catch(e){}</script>
@@ -123,7 +132,7 @@ ${collection.id === 'hing' ? '<p>Confirm the ingredients, allergens, intended us
 <a class="text-link product-back" href="${collection.anchor}">Explore all ${collection.name.toLowerCase()} &#8599;</a></div></section>
 <section class="product-related" aria-labelledby="related-title"><p class="eyebrow">EXPLORE THE COLLECTION</p><h2 id="related-title">More from Leafy India</h2><div class="product-related-grid">${related.map(item => `<article><a href="${item.path}"><img src="${item.imagePath}" alt="${escapeHtml(imageAlt(item))}" width="400" height="300" loading="lazy"><h3>${escapeHtml(item.name)}</h3></a><p>${escapeHtml(item.description)}</p></article>`).join('')}</div></section>
 <section id="product-contact" class="product-contact"><h2>Talk to Leafy India</h2><p>Ask our Jaipur team about ${escapeHtml(product.name)}.</p><a href="tel:+918104979038">+91 81049 79038</a><a href="mailto:theleafyco.india@gmail.com">theleafyco.india@gmail.com</a><address>A-136, V.K.I.A, Jaipur, Rajasthan 302013, India</address></section>
-</main><footer><div class="footer-top section-wrap"><a class="footer-brand" href="/" aria-label="Leafy India home"><img src="/assets/logo.png" alt="Leafy India" width="116" height="51" loading="lazy"></a><p>Thoughtfully selected.<br><em>Goodness for every table.</em></p><div><a href="/#collection">Explore saffron</a><a href="/pulses">Explore pulses</a><a href="/hing">Explore hing</a></div><div class="footer-location">LEAFY INDIA, JAIPUR<br><a href="#product-contact">Contact our team</a></div></div><div class="footer-bottom section-wrap">&copy; ${new Date().getFullYear()} Leafy India. All rights reserved.</div></footer></body></html>`;
+</main><footer><div class="footer-top section-wrap"><a class="footer-brand" href="/" aria-label="Leafy India home"><img src="/assets/logo.png" alt="Leafy India" width="116" height="51" loading="lazy"></a><p>Thoughtfully selected.<br><em>Goodness for every table.</em></p><div><a href="/#collection">Explore saffron</a><a href="/pulses">Explore pulses</a><a href="/hing">Explore hing</a></div><div class="footer-location">LEAFY INDIA, JAIPUR<br><a href="#product-contact">Contact our team</a></div></div><div class="footer-bottom section-wrap">&copy; ${new Date().getFullYear()} Leafy India. All rights reserved.</div></footer></body></html>`, '../../');
 }
 
 export function renderSitemap() {

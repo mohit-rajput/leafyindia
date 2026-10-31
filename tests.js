@@ -3,7 +3,7 @@ import { access, readFile } from 'fs/promises';
 import { products, filterProducts, validateEnquiry, enquiryUrl } from './catalog.js';
 import { pulses, pulseCategories, filterPulses, pulseEnquiryUrl } from './pulses-catalog.js';
 import { hingProducts, hingCategories, filterHing, hingEnquiryUrl } from './hing-catalog.js';
-import { collections, seoProducts, escapeHtml, siteUrl, renderProductPage } from './seo.js';
+import { collections, seoProducts, escapeHtml, siteUrl, renderProductPage, renderCollectionCards } from './seo.js';
 import { toHindi, matchesSearch } from './i18n-hi.js';
 import { spawn } from 'child_process';
 import http from 'http';
@@ -127,7 +127,7 @@ for (const [, filename] of html.matchAll(/src="assets\/saffron-journey\/([^"]+)"
 assert(!html.includes('id="photo-credits-list"'));
 assert(!html.includes('About these photos &amp; photo credits'));
 assert(html.includes('id="pulses"'));
-assert(html.includes('href="/pulses"'));
+assert(html.includes('href="pulses.html"'));
 assert.strictEqual(pulses.length, 21);
 assert.strictEqual(new Set(pulses.map(pulse => pulse.id)).size, 21);
 assert.strictEqual(new Set(pulses.map(pulse => pulse.image)).size, 21);
@@ -159,8 +159,8 @@ const pulsesHtml = await readFile(new URL('pulses.html', import.meta.url), 'utf8
 for (const id of ['pulse-collection', 'pulse-contact', 'pulse-search', 'pulse-filters', 'pulses-grid']) {
   assert(pulsesHtml.includes(`id="${id}"`));
 }
-assert(pulsesHtml.includes('href="/#collection"'));
-assert(pulsesHtml.includes('href="/pulses" aria-current="page"'));
+assert(pulsesHtml.includes('href="./#collection"'));
+assert(pulsesHtml.includes('href="pulses.html" aria-current="page"'));
 assert(pulsesHtml.includes('theleafyco.india@gmail.com'));
 assert(pulsesHtml.includes('href="tel:+918104979038">+91 81049 79038'));
 assert(!/9414075079|94140 75079/.test(pulsesHtml), 'Pulses must use the Leafy India contact number everywhere');
@@ -218,9 +218,9 @@ assert(hingHtml.includes('>4 products</p>'));
 for (const content of [html, hingHtml]) {
   assert(!/hing oil|hing goli|\bgoli\b/i.test(content));
 }
-assert(hingHtml.includes('href="/hing" aria-current="page"'));
-assert(hingHtml.includes('href="/pulses"'));
-assert(hingHtml.includes('href="/#collection"'));
+assert(hingHtml.includes('href="hing.html" aria-current="page"'));
+assert(hingHtml.includes('href="pulses.html"'));
+assert(hingHtml.includes('href="./#collection"'));
 assert(hingHtml.includes('href="tel:+918104979038">+91 81049 79038'));
 assert(hingHtml.includes('theleafyco.india@gmail.com'));
 assert(hingHtml.includes('A-136, V.K.I.A, Jaipur'));
@@ -229,7 +229,7 @@ assert(hingHtml.includes('From our home in Jaipur, we bring together thoughtful 
 assert(hingHtml.includes('not Leafy India stock or packaging'));
 for (const filename of ['index.html', 'pulses.html', 'hing.html']) {
   const content = await readFile(new URL(filename, import.meta.url), 'utf8');
-  assert(content.includes('href="/hing"'));
+  assert(content.includes('href="hing.html"'));
   const headerLogo = content.match(/class="brand"[^>]*><img src="([^"]+)"/);
   const footerLogo = content.match(/class="footer-brand"[^>]*><img src="([^"]+)"/);
   assert(headerLogo && footerLogo, `${filename} must use image logos in header and footer`);
@@ -269,7 +269,7 @@ const untranslated = new Set(['Leafy India', 'Leafy', 'INDIA', 'theleafyco.india
 const decodeEntities = value => value.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#8599;|&#8594;|&#8593;/g, '').replace(/&middot;/g, '·').replace(/&copy;/g, '©').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 for (const filename of ['index.html', 'pulses.html', 'hing.html']) {
   const page = await readFile(new URL(filename, import.meta.url), 'utf8');
-  assert(page.includes('<script type="module" src="/i18n.js"></script>'), `${filename} must load the language switch`);
+  assert(page.includes('<script type="module" src="i18n.js"></script>'), `${filename} must load the language switch`);
   assert(page.includes("localStorage.getItem('leafy-language')==='hi'"), `${filename} must apply a saved Hindi choice before first paint`);
   assert(page.includes('family=Tiro+Devanagari+Hindi') && page.includes('family=Mukta'), `${filename} must load Devanagari fonts`);
   const body = page.slice(page.indexOf('<body')).replace(/<(script|style|svg|noscript)[\s\S]*?<\/\1>/g, '');
@@ -294,12 +294,28 @@ assert(matchesSearch('rajma', 'Jammu Rajma'));
 assert(!matchesSearch('हींग', 'Moong Dal', 'A kitchen classic'));
 for (const product of seoProducts) {
   const page = renderProductPage(product);
-  assert(page.includes('<script type="module" src="/i18n.js"></script>') && page.includes('<div class="header-actions">'), `${product.path} must offer the language switch`);
+  assert(page.includes('<script type="module" src="../../i18n.js"></script>') && page.includes('<div class="header-actions">'), `${product.path} must offer the language switch`);
   const dynamic = [product.title, `Speak directly with Leafy India about ${product.name}. Our Jaipur team will confirm the available packs, current price, and delivery options before you order. No payment is taken on this website.`, `Enquire about ${product.name}`, `Ask our Jaipur team about ${product.name}.`];
   dynamic.forEach(text => assert(toHindi(text), `${product.path}: missing Hindi translation for "${text}"`));
 }
 const serverSource = await readFile(new URL('server.js', import.meta.url), 'utf8');
 assert(serverSource.includes("'i18n.js', 'i18n-hi.js'"), 'The server must publish the language files');
+
+// Static hosting (GitHub Pages serves the site from a sub-folder): every internal link must be relative.
+const rootAbsolute = /(?:href|src)="\/(?!\/)/;
+for (const filename of ['index.html', 'pulses.html', 'hing.html', 'app.js', 'collection.js']) {
+  const source = await readFile(new URL(filename, import.meta.url), 'utf8');
+  assert(!rootAbsolute.test(source) && !/(?:href|src)="\$\{?\/|`\/(?:assets|products)\//.test(source), `${filename} must use relative links so it works from a sub-folder`);
+}
+const { staticProductFile } = await import('./build-static.js');
+for (const product of seoProducts) {
+  const page = renderProductPage(product);
+  assert(!rootAbsolute.test(page), `${product.path} must use relative links`);
+  assert(page.includes('href="../../styles.css"') && page.includes('href="../../pulses.html"'), `${product.path} must link two folders up to the site root`);
+  const built = await readFile(new URL(`products/${staticProductFile(product)}`, import.meta.url), 'utf8').catch(() => null);
+  assert.strictEqual(built, page, `products/${staticProductFile(product)} is missing or out of date: run npm run build`);
+}
+for (const collection of collections) assert(!rootAbsolute.test(renderCollectionCards(collection)), `${collection.name} cards must use relative links`);
 
 const preview = spawn(process.execPath, ['server.js'], { cwd: fileURLToPath(new URL('.', import.meta.url)), env: { ...process.env, PORT: '0' }, stdio: ['ignore', 'pipe', 'pipe'] });
 try {
@@ -329,7 +345,7 @@ try {
     assert.strictEqual(list.numberOfItems, collection.products.length);
     assert.strictEqual(list.itemListElement.length, collection.products.length);
     for (const product of seoProducts.filter(item => item.collection === collection)) {
-      assert(response.body.includes(`href="${product.path}"`), `Product must be linked without JavaScript: ${product.id}`);
+      assert(response.body.includes(`href="${product.path.slice(1)}"`), `Product must be linked without JavaScript: ${product.id}`);
       assert(response.body.includes(escapeHtml(product.description)));
     }
   }

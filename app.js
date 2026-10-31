@@ -60,7 +60,7 @@ function renderProducts(category = 'all') {
       <div class="product-info"><div><h3><button class="product-title" data-product="${product.id}">${product.name}</button></h3><p>${product.note}</p></div>
       <button class="add-button" data-add="${product.id}" aria-label="Add ${product.name} to enquiry bag">${icon('bag')}</button></div>
       <span class="product-photo-status">${photoStatus(product)}</span>
-      <a class="text-link product-page-link" href="/products/saffron/${product.id}">View product details &#8599;</a>
+      <a class="text-link product-page-link" href="products/saffron/${product.id}">View product details &#8599;</a>
     </article>`).join('');
 }
 
