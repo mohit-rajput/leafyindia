@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="540" viewBox="0 0 600 540">
+  <rect width="600" height="540" fill="#eee9dd"/>
+  <rect x="33" y="33" width="534" height="474" rx="2" fill="none" stroke="#d7cebb"/>
+  <g fill="none" stroke="#9c3d2c" stroke-width="2">
+    <path d="M265 215h70v49h-70zM278 215l6-10h31l6 10"/>
+    <circle cx="300" cy="239" r="13"/>
+    <path d="m287 278 26-80"/>
+  </g>
+  <text x="300" y="315" text-anchor="middle" fill="#302d25" font-family="Georgia,serif" font-size="26">Actual product photo pending</text>
+  <text x="300" y="347" text-anchor="middle" fill="#777166" font-family="Arial,sans-serif" font-size="14">We're waiting for a verified photograph.</text>
+</svg>

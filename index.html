@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ed">
+  <meta name="description" content="Discover Leafy India's premium saffron and pulses collection. Explore saffron gifting, dals, chana, rajma, and more from Jaipur.">
+  <title>Leafy India | The Purest Red Gold</title>
+  <script>try{if(localStorage.getItem('leafy-language')==='hi'){document.documentElement.lang='hi';document.documentElement.classList.add('i18n-pending');setTimeout(function(){document.documentElement.classList.remove('i18n-pending')},3000)}}catch(e){}</script>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="/i18n.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 32 32"><path d="M26 5S8 2 6 15c-2 12 13 14 17 4 2-5 3-14 3-14Z"/><path d="M5 28 21 11M13 20v-7m0 7h7"/></symbol>
+    <symbol id="i-flower" viewBox="0 0 40 40"><path d="M20 33V17M20 22C1 25 3 6 7 6s13 6 13 16ZM20 22C39 25 37 6 33 6S20 12 20 22ZM20 20C9 10 16 2 20 2s11 8 0 18Z"/><path d="M20 33c-9 0-12-5-12-5s9-2 12 5Zm0 0c9 0 12-5 12-5s-9-2-12 5Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a9 9 0 0 1-13.2 8L3 21l1.5-4.8A9 9 0 1 1 21 11.5Z"/><path d="M8 7c0 5 4 9 8 9l1-3-3-1-1 1-3-3 1-1-1-3-2 1Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6"/><path d="M16 2v4m0 20v4M2 16h4m20 0h4M6 6l3 3m14 14 3 3M6 26l3-3M23 9l3-3"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="announcement"><span>Nature's finest. Nothing more.</span><span class="announcement-divider"></span><span>Discover the Leafy India collection <span aria-hidden="true">&#8599;</span></span></div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Leafy India home"><img src="assets/logo.png" alt="Leafy India" width="116" height="51"></a>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="#collection">Shop saffron</a><a href="/pulses">Pulses</a><a href="/hing">Hing <span class="nav-dot"></span></a><a href="#gifting">Gifting</a><a href="#quality">Our purity</a><a href="#story">Our story</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="search-open" aria-label="Search saffron"><svg><use href="#i-search"/></svg></button>
+      <span class="action-divider"></span>
+      <button class="bag-button" id="bag-open" aria-label="Open enquiry bag"><svg><use href="#i-bag"/></svg><span class="bag-label">Your bag</span><span id="bag-count">0</span></button>
+      <button class="icon-button menu-button" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero section-wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="small-line"></span> PURE BY NATURE. LEAFY BY CHOICE.</p>
+        <h1 id="hero-title">A little saffron.<br>A world of<br><em>extraordinary.</em></h1>
+        <p class="hero-description">The purest red gold, thoughtfully selected.<br>For the rituals, recipes, and people you love.</p>
+        <div class="hero-buttons"><a class="button button-red" href="#collection">Explore our saffron <svg><use href="#i-arrow"/></svg></a><a class="text-link" href="#story">The Leafy story <span>&#8599;</span></a></div>
+        <div class="hero-note"><svg><use href="#i-flower"/></svg><p>Deep-red strands. Unmistakable aroma.<br><strong>Nothing added. Everything treasured.</strong></p></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image-frame"><img class="hero-image" src="assets/super-nigeen-premium.jpg" alt="A glass jar filled with deep-red premium saffron strands" width="1024" height="1024" fetchpriority="high"><span class="image-label">THE FINEST THINGS COME NATURALLY.</span></div>
+        <div class="purity-seal"><svg><use href="#i-flower"/></svg><span>PURE SAFFRON</span><strong>Red gold.<br>Real goodness.</strong><span>THE LEAFY PROMISE</span></div>
+        <div class="image-caption"><span>01 / THE LEAFY COLLECTION</span><span>Selected with care <span aria-hidden="true">&#8599;</span></span></div>
+        <svg class="hero-flower" viewBox="0 0 40 40" aria-hidden="true"><use href="#i-flower"/></svg>
+      </div>
+    </section>
+    <div class="promise-strip"><span><svg><use href="#i-leaf"/></svg> Pure, carefully selected saffron</span><i></i><span><svg><use href="#i-flower"/></svg> Rich aroma &amp; natural colour</span><i></i><span><svg><use href="#i-sun"/></svg> A little everyday luxury</span></div>
+
+    <section class="collection section-wrap section-space" id="collection" aria-labelledby="collection-title">
+      <div class="section-heading"><div><p class="eyebrow">THE LEAFY COLLECTION</p><h2 id="collection-title">Small strands.<br class="mobile-only"> <em>Exceptional possibilities.</em></h2></div><p>From your morning ritual to a meal worth sharing,<br>find the saffron that feels like you.</p></div>
+      <div class="collection-toolbar"><div class="filters" role="group" aria-label="Filter saffron collection"><button class="filter active" data-category="all" aria-pressed="true">All saffron</button><button class="filter" data-category="strands" aria-pressed="false">Whole strands</button><button class="filter" data-category="cuts" aria-pressed="false">Saffron cuts</button><button class="filter" data-category="powders" aria-pressed="false">Saffron powders</button></div><span class="collection-note">Good things, in every strand.</span></div>
+      <div id="product-grid" class="product-grid"></div>
+      <noscript><p>Browse our Super Nigeen Premium, Kashmiri Saffron, Super Nigeen, Pushali, Kashmiri Chura, Irani Chura, Sargol Saffron, Saffron Powder, and Kashmiri Saffron Powder. <a href="https://wa.me/918104979038">Enquire on WhatsApp</a>. Enable JavaScript for product details and your enquiry bag.</p></noscript>
+      <div class="collection-bottom"><svg><use href="#i-leaf"/></svg><span>Not sure where to start? We'd love to help you choose.</span><a href="https://wa.me/918104979038?text=Hello%20Leafy%20India!%20Please%20help%20me%20choose%20a%20saffron%20variety." target="_blank" rel="noopener noreferrer">Ask the Leafy team <span>&#8599;</span></a></div>
+    </section>
+
+    <section class="saffron-packaging section-wrap section-space" id="saffron-packaging" aria-labelledby="saffron-packaging-title">
+      <div class="section-heading"><div><p class="eyebrow">OUR SAFFRON. OUR PACKAGING.</p><h2 id="saffron-packaging-title">Distinctly saffron.<br><em>Unmistakably Leafy.</em></h2></div><p>A closer look at our pouches, jars, and gift bags.<br>Thoughtful presentation, with our familiar Leafy India label.</p></div>
+      <div class="saffron-packaging-grid">
+        <figure><img src="assets/leafy-saffron-pouches.jpg" alt="Front and back of Leafy India saffron pouches, with a clear window showing saffron strands" width="1152" height="768" loading="lazy"><figcaption><h3>Our saffron pouches.</h3><p>A familiar Leafy label and a window onto the saffron inside.</p></figcaption></figure>
+        <figure><img src="assets/leafy-saffron-jars.jpg" alt="Leafy India saffron jars with gold lids and branded labels" width="768" height="1024" loading="lazy"><figcaption><h3>A little jar of Leafy.</h3><p>Our saffron jars, finished with gold lids and the Leafy India label.</p></figcaption></figure>
+        <figure><img src="assets/leafy-saffron-gift-bags.jpg" alt="Two Leafy India drawstring gift bags with green logos and a branded tag" width="768" height="1024" loading="lazy"><figcaption><h3>Ready for a thoughtful gift.</h3><p>Leafy-branded drawstring bags for those little moments worth sharing.</p></figcaption></figure>
+      </div>
+      <a class="text-link" href="#contact">Ask about available packs and gifting <span>&#8599;</span></a>
+    </section>
+
+    <section class="pulses-preview section-wrap" id="pulses" aria-labelledby="pulses-preview-title">
+      <div class="pulses-preview-image"><img src="assets/pulses/moongmogarmedium.jpg" alt="Yellow Moong Mogar from the Leafy India pulses collection" width="600" height="500" loading="lazy"><span>THE EVERYDAY ESSENTIALS</span></div>
+      <div class="pulses-preview-copy"><p class="eyebrow">A SEPARATE COLLECTION &nbsp; / &nbsp; LEAFY INDIA</p><h2 id="pulses-preview-title">From a little saffron<br>to <em>everyday goodness.</em></h2><p>Meet the pulses collection from Leafy India, Jaipur. Discover 21 varieties of dals, chana, moong, rajma, and more for the meals that make a home.</p><div class="pulses-preview-tags"><span>Dals &amp; lentils</span><span>Chickpeas &amp; peas</span><span>Beans &amp; rajma</span></div><a class="button button-dark" href="/pulses">Explore the pulses collection <svg><use href="#i-arrow"/></svg></a><a class="pulses-source-link" href="/pulses#pulse-contact">From Leafy India, Jaipur &#8599;</a></div>
+    </section>
+
+    <section class="pulses-preview hing-preview section-wrap" id="hing" aria-labelledby="hing-preview-title">
+      <div class="pulses-preview-image"><img src="assets/hing/leafy-hing-packaging.jpg" alt="Leafy India hing in clear jars with kraft labels and white lids" width="1024" height="768" loading="lazy"><span>THE AROMA OF HOME</span></div>
+      <div class="pulses-preview-copy"><p class="eyebrow">A SEPARATE COLLECTION &nbsp; / &nbsp; LEAFY INDIA</p><h2 id="hing-preview-title">A little pinch.<br><em>A world of character.</em></h2><p>Discover Leafy India's hing collection: powder, granules, raw hing, and oleoresin. Four product forms, with guidance from our Jaipur team.</p><div class="pulses-preview-tags"><span>Powder &amp; granules</span><span>Resins &amp; extracts</span></div><a class="button button-dark" href="/hing">Explore the hing collection <svg><use href="#i-arrow"/></svg></a></div>
+    </section>
+
+    <section class="quality section-wrap" id="quality" aria-labelledby="quality-title">
+      <div class="quality-visual"><img src="assets/saffron-threads.jpg" alt="Close-up of carefully selected red saffron strands" width="746" height="1132" loading="lazy"><div class="photo-caption"><span>A CLOSER LOOK AT PURITY</span><span>Nothing to hide. Just saffron.</span></div></div>
+      <div class="quality-copy"><p class="eyebrow">THE LEAFY STANDARD</p><h2 id="quality-title">Nature does the magic.<br><em>We take care of the rest.</em></h2><p>Great saffron needs no embellishment. Just thoughtful selection, careful sorting, and a commitment to keeping its natural character intact.</p><div class="quality-points"><div><span>01</span><div><h3>Selected, not settled for.</h3><p>Carefully chosen strands, rich in colour and unmistakable in aroma.</p></div></div><div><span>02</span><div><h3>Handled with intention.</h3><p>Sorted, graded, and packaged with care, from our hands to your home.</p></div></div><div><span>03</span><div><h3>Goodness in its purest form.</h3><p>The flavour, fragrance, and natural colour that make saffron truly special.</p></div></div></div><a class="text-link" href="#contact">Get to know your saffron <span>&#8599;</span></a></div>
+    </section>
+
+    <section class="gifting section-wrap section-space" id="gifting" aria-labelledby="gifting-title">
+      <div class="gifting-copy"><p class="eyebrow">THOUGHTFULLY GIVEN. BEAUTIFULLY RECEIVED.</p><h2 id="gifting-title">Some gifts say more<br><em>without saying a word.</em></h2><p>A little red gold for life's golden moments. Discover saffron gifting for celebrations, thoughtful thank-yous, and everything in between.</p><a class="button button-red" href="https://wa.me/918104979038?text=Hello%20Leafy%20India!%20I%20would%20like%20to%20know%20more%20about%20your%20premium%20saffron%20collection%20and%20gifting%20options." target="_blank" rel="noopener noreferrer">Discover saffron gifting <svg><use href="#i-arrow"/></svg></a><span class="gifting-note">PERSONAL GIFTING &nbsp; / &nbsp; CORPORATE ENQUIRIES</span></div>
+      <div class="gifting-image"><img src="assets/leafy-saffron-jars.jpg" alt="Leafy India saffron jars with gold lids and Leafy labels, ready for gifting" width="768" height="1024" loading="lazy"><span class="gift-tag">A gift of<br><em>good taste.</em></span></div>
+    </section>
+
+    <section class="story" id="story" aria-labelledby="story-title"><div class="section-wrap story-inner"><div class="story-image"><img src="assets/our-story.jpg" alt="Leafy India's saffron journey, from sourcing to carefully packed jars" width="1024" height="1536" loading="lazy"></div><div class="story-copy"><p class="eyebrow">ROOTED IN NATURE. LED BY PURPOSE.</p><h2 id="story-title">A simple belief.<br><em>A purer way.</em></h2><p>Leafy India began with a simple realisation: everyone deserves to experience saffron in its true, unadulterated form.</p><p>From our home in Jaipur, we bring together thoughtful sourcing and careful selection, connecting quality-conscious growers with people who appreciate the little things done well.</p><p class="story-signature">Here's to a little more goodness, every day.</p><a class="text-link" href="#contact">Meet your everyday saffron people <span>&#8599;</span></a></div></div></section>
+
+    <section class="sjc section-space" id="saffron-journey" aria-labelledby="sjc-title">
+      <div class="section-wrap">
+        <header class="sjc-heading">
+          <p class="eyebrow">OUR JOURNEY &nbsp; / &nbsp; THE SAFFRON STORY</p>
+          <h2 id="sjc-title">Our journey.<br><em>From bloom to jar.</em></h2>
+          <p>A story of passion, purity, and the pursuit of the finest saffron, rooted in the heart of nature.</p>
+        </header>
+        <ol class="sjc-timeline">
+          <li class="sjc-chapter">
+            <figure class="sjc-media"><div class="sjc-frame"><img src="assets/saffron-journey/saffron-strands-spoon.jpg" alt="Deep-red saffron strands heaped on a wooden spoon" width="820" height="480" loading="lazy"></div><figcaption>The true essence</figcaption></figure>
+            <span class="sjc-node" aria-hidden="true">01</span>
+            <div class="sjc-copy"><p class="sjc-label">Chapter 01 &middot; The beginning</p><h3>Our journey</h3><p>Our journey began with a simple realisation: the world deserved to experience the true, unadulterated essence of saffron. What started as a personal quest for purity soon transformed into a commitment to bringing Leafy India to life.</p></div>
+          </li>
+          <li class="sjc-chapter">
+            <figure class="sjc-media"><div class="sjc-frame"><img src="assets/saffron-journey/saffron-crocus-field.jpg" alt="A cultivator gently holding a saffron crocus in a field in full bloom" width="1536" height="510" loading="lazy" style="object-position:72% center"></div><figcaption>Where saffron begins</figcaption></figure>
+            <span class="sjc-node" aria-hidden="true">02</span>
+            <div class="sjc-copy"><p class="sjc-label">Chapter 02 &middot; The cultivators</p><h3>The first step</h3><p>The first step was the hardest: finding cultivators who shared our vision of quality over quantity. We travelled to the most renowned saffron-growing regions, learning from the masters of the soil and understanding the delicate balance required for the perfect bloom.</p></div>
+          </li>
+          <li class="sjc-chapter">
+            <figure class="sjc-media"><div class="sjc-frame"><img src="assets/saffron-journey/saffron-quality-check.jpg" alt="A specialist closely examining saffron strands at a workbench" width="587" height="1001" loading="lazy" style="object-position:center 64%"></div><img class="sjc-inset" src="assets/saffron-journey/saffron-hand-sorting.jpg" alt="Hands carefully sorting saffron strands into a bowl" width="536" height="528" loading="lazy"><figcaption>Colour, aroma, crocin</figcaption></figure>
+            <span class="sjc-node" aria-hidden="true">03</span>
+            <div class="sjc-copy"><p class="sjc-label">Chapter 03 &middot; The craft</p><h3>Understanding saffron the right way</h3><p>We spent years identifying the nuances of colour, aroma, and crocin levels. Understanding saffron isn't just about laboratory tests; it's about the heritage and the stories of the families who have hand-picked these strands for generations.</p></div>
+          </li>
+          <li class="sjc-chapter">
+            <figure class="sjc-media"><div class="sjc-frame"><img src="assets/saffron-journey/saffron-sorted-and-packed.jpg" alt="Sorted saffron on a wooden tray beside glass jars filled with strands" width="1536" height="391" loading="lazy" style="object-position:68% center"></div><figcaption>Sorted, graded, packed</figcaption></figure>
+            <span class="sjc-node" aria-hidden="true">04</span>
+            <div class="sjc-copy"><p class="sjc-label">Chapter 04 &middot; Today</p><h3>What we do today</h3><p>Today, Leafy India stands as a bridge between high-quality farmers and health-conscious consumers. We meticulously sort, grade, and package our saffron to ensure that every strand reaches you in its peak state of potency and flavour.</p></div>
+          </li>
+          <li class="sjc-chapter">
+            <figure class="sjc-media"><div class="sjc-frame"><img src="assets/saffron-journey/saffron-family-kitchen.jpg" alt="A mother and daughter adding saffron to tea and food at the family table" width="647" height="1001" loading="lazy" style="object-position:center 62%"></div><figcaption>In every household</figcaption></figure>
+            <span class="sjc-node" aria-hidden="true">05</span>
+            <div class="sjc-copy"><p class="sjc-label">Chapter 05 &middot; Looking ahead</p><h3>Looking ahead</h3><p>Our vision extends beyond being just a retailer. We aim to educate our community about the diverse health benefits of saffron, from overall wellness to specific nutritional support, making premium saffron accessible to every household.</p></div>
+          </li>
+          <li class="sjc-chapter sjc-chapter-now">
+            <figure class="sjc-media"><div class="sjc-frame"><img src="assets/saffron-journey/saffron-red-gold-jars.jpg" alt="Glass jars of Leafy India saffron stacked on a wooden stand" width="1300" height="545" loading="lazy"></div><figcaption>Pure red gold</figcaption></figure>
+            <span class="sjc-node" aria-hidden="true"><svg><use href="#i-flower"/></svg></span>
+            <div class="sjc-copy"><p class="sjc-label">Chapter 06 &middot; Still being written</p><h3>A journey still in progress</h3><p>Every day brings new learning and new opportunities to improve. We continue to innovate our sourcing and delivery processes, ensuring we remain the most trusted name for pure red gold in India.</p></div>
+          </li>
+        </ol>
+        <div class="sjc-closing">
+          <svg aria-hidden="true"><use href="#i-flower"/></svg>
+          <p>Hand-picked. Carefully graded.<br><em>Packed with care, for you.</em></p>
+          <div class="sjc-actions"><a class="button button-red" href="#collection">Explore our saffron <svg><use href="#i-arrow"/></svg></a><a class="text-link" href="#contact">Talk to our saffron people <span>&#8599;</span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="journey section-space" id="journey" aria-labelledby="journey-title">
+      <div class="section-wrap">
+        <div class="journey-heading">
+          <div><p class="eyebrow">THE LEAFY ROAD &nbsp; / &nbsp; OUR STORY SO FAR</p><h2 id="journey-title">From the everyday dal<br><em>to a pinch of character.</em></h2></div>
+          <p>Every good thing starts somewhere. Ours started with everyday pulses and a simple belief. Follow the road from there to red gold saffron, to hing, and see where it leads next.</p>
+        </div>
+        <div class="journey-map">
+          <svg class="journey-path" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path class="journey-path-base" d="M0 80C50 80 50 40 100 40C200 40 200 120 300 120C400 120 400 40 500 40C600 40 600 120 700 120C800 120 800 40 900 40C1000 40 1000 120 1100 120C1150 120 1150 80 1200 80"/>
+            <path class="journey-path-built" pathLength="1" d="M0 80C50 80 50 40 100 40C200 40 200 120 300 120C400 120 400 40 500 40C600 40 600 120 700 120C800 120 800 40 900 40"/>
+            <path class="journey-path-ahead" d="M900 40C1000 40 1000 120 1100 120C1150 120 1150 80 1200 80"/>
+          </svg>
+          <span class="journey-endpoint journey-start">Jaipur</span>
+          <span class="journey-endpoint journey-end">Your table &#8594;</span>
+          <ol class="journey-road">
+            <li class="journey-stop" style="--i:0"><span class="journey-marker" aria-hidden="true">01</span><article class="journey-card"><p class="journey-chapter">01 &middot; The spark</p><h3>A simple realisation.</h3><p>Everyone deserves pure ingredients in their true, unadulterated form. Leafy India began with that thought.</p></article></li>
+            <li class="journey-stop" style="--i:1"><span class="journey-marker" aria-hidden="true">02</span><article class="journey-card"><p class="journey-chapter">02 &middot; Rooted in Jaipur</p><h3>A home in the Pink City.</h3><p>From Jaipur, we connect quality-conscious growers with people who appreciate the little things done well.</p></article></li>
+            <li class="journey-stop" style="--i:2"><span class="journey-marker" aria-hidden="true">03</span><article class="journey-card"><p class="journey-chapter">03 &middot; Where it starts</p><h3>Pulses, chosen with care.</h3><p>Dals, chana, rajma and more, selected with an eye for quality for the everyday Leafy table.</p><a class="journey-link" href="/pulses">Explore pulses <span aria-hidden="true">&#8599;</span></a></article></li>
+            <li class="journey-stop" style="--i:3"><span class="journey-marker" aria-hidden="true">04</span><article class="journey-card"><p class="journey-chapter">04 &middot; Red gold</p><h3>The saffron collection.</h3><p>Strands and powders, selected, sorted, graded and packed with the same care. Nothing added.</p><a class="journey-link" href="#collection">Explore saffron <span aria-hidden="true">&#8599;</span></a></article></li>
+            <li class="journey-stop journey-stop-current" style="--i:4" aria-current="step"><span class="journey-marker" aria-hidden="true"><svg><use href="#i-flower"/></svg></span><article class="journey-card"><p class="journey-chapter">05 &middot; You are here</p><h3>A pinch of character.</h3><p>Hing in four forms: powder, granules, raw hing and oleoresin, with guidance from our Jaipur team.</p><a class="journey-link" href="/hing">Explore hing <span aria-hidden="true">&#8599;</span></a></article></li>
+            <li class="journey-stop journey-stop-next" style="--i:5"><span class="journey-marker" aria-hidden="true">&#8594;</span><article class="journey-card"><p class="journey-chapter">06 &middot; The road ahead</p><h3>More goodness, the Leafy way.</h3><p>More pure pantry essentials, gifting for life's golden moments, and the Leafy standard in more kitchens.</p><a class="journey-link" href="#contact">Walk with us <span aria-hidden="true">&#8599;</span></a></article></li>
+          </ol>
+        </div>
+        <div class="journey-footer">
+          <div class="journey-legend" aria-hidden="true"><span class="journey-legend-built">The road travelled</span><span class="journey-legend-ahead">The road ahead</span></div>
+          <p>Every jar is a step on this road. <em>Thank you for walking it with us.</em></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="rituals section-wrap section-space" aria-labelledby="rituals-title"><p class="eyebrow">A PINCH OF POSSIBILITY</p><h2 id="rituals-title">Make the everyday <em>a little golden.</em></h2><div class="ritual-grid"><article><span class="ritual-number">01 / SIP SLOWLY</span><h3>Your quiet cup.</h3><p>Steep a few strands in warm milk or tea. Let the colour bloom, and take a moment for yourself.</p></article><article><span class="ritual-number">02 / COOK WITH LOVE</span><h3>A meal to remember.</h3><p>Bloom saffron in a little warm water before adding it to your biryani, kheer, or favourite family recipe.</p></article><article><span class="ritual-number">03 / KEEP IT BEAUTIFUL</span><h3>Treasure every strand.</h3><p>Store in an airtight container, away from sunlight and moisture, to preserve its distinctive aroma.</p></article></div></section>
+
+    <section class="contact section-wrap" id="contact" aria-labelledby="contact-title"><div><p class="eyebrow">LET'S TALK SAFFRON</p><h2 id="contact-title">Good things begin<br><em>with a conversation.</em></h2><p>Product questions, a special gift, or a business enquiry.<br>We're here to help.</p><a class="contact-email" href="mailto:theleafyco.india@gmail.com">theleafyco.india@gmail.com <span>&#8599;</span></a><a href="tel:+918104979038">+91 81049 79038</a><address>A-136, V.K.I.A, Jaipur<br>Rajasthan 302013, India</address></div><form id="contact-form"><div class="form-row"><label>Your name <span>*</span><input name="name" autocomplete="name" placeholder="Full name" required maxlength="100"></label><label>Phone number <span>*</span><input name="phone" type="tel" autocomplete="tel" placeholder="+91" required pattern="[+0-9\(\) .\-]{7,25}" title="Enter a phone number using 7 to 25 characters: digits, spaces, +, parentheses, or hyphens." maxlength="25"></label></div><label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="160"></label><label>What's on your mind? <span>*</span><textarea name="message" rows="3" placeholder="I'd love to know more about..." required maxlength="2000"></textarea></label><div class="form-submit"><button type="submit" class="button button-dark">Let's connect <svg><use href="#i-arrow"/></svg></button><span>Opens WhatsApp with your message.<br>No details are sent until you press send.</span></div></form></section>
+  </main>
+  <footer><div class="footer-top section-wrap"><a class="footer-brand" href="#" aria-label="Leafy India home"><img src="/assets/logo.png" alt="Leafy India" width="116" height="51" loading="lazy"></a><p>Pure saffron.<br><em>Extraordinary little moments.</em></p><div><a href="#collection">The saffron collection</a><a href="/pulses">The pulses collection</a><a href="/hing">The hing collection</a><a href="#gifting">Thoughtful gifting</a><a href="#contact">Get in touch <span>&#8599;</span></a></div><div class="footer-location">FROM JAIPUR, WITH CARE.<br><span>For the love of all things pure.</span><a href="https://wa.me/918104979038" target="_blank" rel="noopener noreferrer">Find us on WhatsApp <span>&#8599;</span></a></div></div><div class="footer-bottom section-wrap"><span>&copy; <span id="year">2026</span> Leafy India. All rights reserved.</span><span>NATURE'S FINEST. NOTHING MORE.</span><a href="#">Back to top &#8593;</a></div></footer>
+  <a class="floating-chat" href="https://wa.me/918104979038" target="_blank" rel="noopener noreferrer" aria-label="Chat with Leafy India on WhatsApp"><svg><use href="#i-chat"/></svg></a>
+  <dialog id="product-dialog" class="product-dialog" aria-labelledby="product-dialog-title"><button class="icon-button dialog-close" aria-label="Close product details"><svg><use href="#i-close"/></svg></button><div id="product-detail"></div></dialog>
+  <dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Find your <em>saffron.</em></h2><button class="icon-button dialog-close" aria-label="Close search"><svg><use href="#i-close"/></svg></button></div><label for="search-input">Search our collection</label><div class="search-field"><svg><use href="#i-search"/></svg><input id="search-input" type="search" placeholder="Try Kashmiri or Super Nigeen" autocomplete="off"></div><div id="search-results" class="search-results" aria-live="polite"></div></dialog>
+  <dialog id="bag-dialog" class="bag-dialog" aria-labelledby="bag-title"><div class="dialog-heading"><div><p class="eyebrow">A LITTLE RED GOLD</p><h2 id="bag-title">Your enquiry <em>bag.</em></h2></div><button class="icon-button dialog-close" aria-label="Close enquiry bag"><svg><use href="#i-close"/></svg></button></div><p class="bag-intro">Save your favourites and ask us about prices, pack sizes, and availability. This is an enquiry, not a paid order.</p><div id="bag-items"></div><div id="bag-summary"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
